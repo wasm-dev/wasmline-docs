@@ -50,12 +50,12 @@ AOT。任务名称参见 [Gradle 插件参考](/zh/docs/gradle-plugin)。Native 
 只接收完成的 Component 产物，加载时不运行生成器或编译器。
 
 Rust 可以使用 `wasm32-wasip2` 直接生成 Component。fixture 位于
-`wasmline-samples/rust/sample-component-plugin`，固定 fork 的 `wit-bindgen`
+`samples/multiplatform-app/plugins/rust-component-service`，固定 fork 的 `wit-bindgen`
 0.57.1 Git tag。生成的 binding 只属于构建输出，不提交到仓库。
 
 C 和 C++ 通过已验证的 WASI SDK 33 编译到 `wasm32-wasip1`。对应 fixture 位于
-`wasmline-samples/c/sample-component-plugin` 和
-`wasmline-samples/cpp/sample-component-plugin`。它们读取
+`samples/multiplatform-app/plugins/c-component-service` 和
+`samples/multiplatform-app/plugins/cpp-component-service`。它们读取
 `wasmline-plugin-core` 内的固定 WIT world，在 CMake build 目录生成
 binding，链接 Component type object，再执行 `wasm-tools component new`。
 如果所选 SDK 在 Core Wasm 中保留 Preview 1 import，可以传入 Preview 1 reactor
@@ -83,7 +83,7 @@ C++ 0.57.1 generator 会对 move-only WIT error 生成一次
 
 ```shell
 ./scripts/wasmline jni build --engine cranelift
-cd wasmline-multiplatform
+cd .
 rustup target add wasm32-wasip2
 ./gradlew :wasmline:nativeAotJvmTest \
   -Pwasmline.native.fixtures.targets=x86_64-linux,pulley64 \
@@ -103,9 +103,9 @@ WIT 请求格式不会自动解码任意业务字节。`codec` 字符串属于 r
 | Profile | Codec ID | Payload 规则 | 参考实现 |
 |---|---|---|---|
 | Kotlin 请求字节 | `protobuf` | Kotlin Serialization Protobuf 字节；Kotlin sample 会解码 `sample.echo` | `sample-component-plugin` |
-| Rust 请求 fixture | `protobuf` | payload 视为 opaque bytes，只 echo 或转发给 `host.invoke`；不宣称有 Rust 业务解码器 | `wasmline-samples/rust/sample-component-plugin` |
-| C 请求 fixture | `protobuf` | payload 视为 opaque bytes，通过生成的 C binding 复制或转发 | `wasmline-samples/c/sample-component-plugin` |
-| C++ 请求 fixture | `protobuf` | payload 视为 opaque bytes，通过生成的 C++ binding 移动或转发 | `wasmline-samples/cpp/sample-component-plugin` |
+| Rust 请求 fixture | `protobuf` | payload 视为 opaque bytes，只 echo 或转发给 `host.invoke`；不宣称有 Rust 业务解码器 | `samples/multiplatform-app/plugins/rust-component-service` |
+| C 请求 fixture | `protobuf` | payload 视为 opaque bytes，通过生成的 C binding 复制或转发 | `samples/multiplatform-app/plugins/c-component-service` |
+| C++ 请求 fixture | `protobuf` | payload 视为 opaque bytes，通过生成的 C++ binding 移动或转发 | `samples/multiplatform-app/plugins/cpp-component-service` |
 | 原生 typed WIT | 不使用字节 profile | 业务参数直接是 WIT value，必须由 Component 契约描述 | 显式 typed Component descriptor |
 
 跨语言插件如果要交换业务对象，所有参与方必须实现同一个 codec，或将业务对象

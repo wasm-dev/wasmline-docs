@@ -52,12 +52,12 @@ loader receives a finished Component artifact and does not run generators or
 compilers while loading.
 
 Rust can target `wasm32-wasip2` and produce a Component directly. The fixture at
-`wasmline-samples/rust/sample-component-plugin` pins the forked `wit-bindgen`
+`samples/multiplatform-app/plugins/rust-component-service` pins the forked `wit-bindgen`
 0.57.1 Git tag. Generated bindings are build outputs and are not committed.
 
 C and C++ target `wasm32-wasip1` through the verified WASI SDK 33 baseline. Their
-fixtures are `wasmline-samples/c/sample-component-plugin` and
-`wasmline-samples/cpp/sample-component-plugin`. Each reads the fixed WIT
+fixtures are `samples/multiplatform-app/plugins/c-component-service` and
+`samples/multiplatform-app/plugins/cpp-component-service`. Each reads the fixed WIT
 world from `wasmline-plugin-core`, generates bindings in the CMake build
 directory, links the Component type object, and runs `wasm-tools component new`.
 Pass a Preview 1 reactor adapter when the selected SDK leaves Preview 1 imports
@@ -88,7 +88,7 @@ does not accept a hand-supplied artifact through an environment variable:
 
 ```shell
 ./scripts/wasmline jni build --engine cranelift
-cd wasmline-multiplatform
+cd .
 rustup target add wasm32-wasip2
 ./gradlew :wasmline:nativeAotJvmTest \
   -Pwasmline.native.fixtures.targets=x86_64-linux,pulley64 \
@@ -109,9 +109,9 @@ The WIT request format does not make arbitrary business bytes decodable. The
 | Profile | Codec ID | Payload rule | Reference |
 |---|---|---|---|
 | Kotlin request bytes | `protobuf` | Kotlin Serialization Protobuf bytes; the Kotlin sample decodes `sample.echo` | `sample-component-plugin` |
-| Rust request fixture | `protobuf` | Payload is opaque and is echoed or forwarded to `host.invoke`; no Rust business decoder is claimed | `wasmline-samples/rust/sample-component-plugin` |
-| C request fixture | `protobuf` | Payload is opaque and is copied or forwarded through generated C bindings | `wasmline-samples/c/sample-component-plugin` |
-| C++ request fixture | `protobuf` | Payload is opaque and is moved or forwarded through generated C++ bindings | `wasmline-samples/cpp/sample-component-plugin` |
+| Rust request fixture | `protobuf` | Payload is opaque and is echoed or forwarded to `host.invoke`; no Rust business decoder is claimed | `samples/multiplatform-app/plugins/rust-component-service` |
+| C request fixture | `protobuf` | Payload is opaque and is copied or forwarded through generated C bindings | `samples/multiplatform-app/plugins/c-component-service` |
+| C++ request fixture | `protobuf` | Payload is opaque and is moved or forwarded through generated C++ bindings | `samples/multiplatform-app/plugins/cpp-component-service` |
 | Native typed WIT | no byte profile | Business arguments are WIT values and must be described by the Component contract | Explicit typed Component descriptor |
 
 Cross-language plugins that exchange business objects must use a codec

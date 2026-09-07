@@ -28,7 +28,7 @@ validation:
 | CLI | `wasmline-cli` | Platform detection and key generation | `./gradlew :wasmline-cli:test` |
 | IR box | `wasmline-kotlin-plugin` | Generated bridges, compiler checks, and FIR/IR snapshots | See [Compiler Plugin](/en/docs/compiler-plugin) |
 
-Run the JVM checks from `wasmline-multiplatform/`:
+Run the JVM checks from ``:
 
 ```bash
 ./gradlew :wasmline:jvmTest \
@@ -54,7 +54,7 @@ Build the Cranelift JNI library and the fixture set before the Linux JVM test:
 
 ```bash
 ./scripts/wasmline jni build --engine cranelift
-cd wasmline-multiplatform
+cd .
 rustup target add wasm32-wasip2
 ./gradlew :wasmline:nativeAotJvmTest \
   -Pwasmline.native.fixtures.targets=x86_64-linux,pulley64 \
@@ -70,7 +70,7 @@ On macOS, iOS simulator tests use only `pulley64` PWASM:
 
 ```bash
 ./scripts/wasmline wasmtime download --target ios-simulator-arm64 --engine pulley
-cd wasmline-multiplatform
+cd .
 rustup target add wasm32-wasip2
 ./gradlew :wasmline:iosSimulatorArm64Test \
   :wasmline-loader:iosSimulatorArm64Test \

@@ -170,7 +170,7 @@ OkHttp 覆盖 JVM 与 Android。浏览器 raw `.wasm` 使用 `WasmlineWeb.prefet
 ```text
 wasmline/
 ├── wasmline-core/                      # C/C++ wasmtime bridge (Engine, Module, Session, Api)
-├── wasmline-multiplatform/
+├── wasmline/
 │   ├── wasmline/                       # Core Kotlin runtime — execution, dispatch, serialization SPI
 │   │   ├── commonMain/                 # Platform-agnostic contracts and bridge abstractions
 │   │   ├── hostMain/                   # Host API: Wasmline, WasmlineLoadState, link<T>(), bind()
@@ -193,7 +193,7 @@ wasmline/
 │   ├── wasmline-bom/                   # 强制所有 Maven 模块使用同一版本
 │   ├── wasmline-plugin-test/           # plugin 与 native 集成测试
 │   └── wasmline-build-logic/           # Shared Gradle convention plugins
-├── wasmline-samples/
+├── samples/
 │   ├── kotlin/                         # Kotlin plugin、Component fixture 与 host app
 │   ├── rust/                           # Rust Component fixture
 │   ├── c/                              # C Component fixture

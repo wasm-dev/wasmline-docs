@@ -27,7 +27,7 @@ updatedAt: 2026-09-04
 | CLI | `wasmline-cli` | 平台检测与密钥生成 | `./gradlew :wasmline-cli:test` |
 | IR box | `wasmline-kotlin-plugin` | 生成 bridge、编译器校验与 FIR/IR snapshot | 参见[编译器插件](/zh/docs/compiler-plugin) |
 
-在 `wasmline-multiplatform/` 下运行 JVM 检查：
+在 `` 下运行 JVM 检查：
 
 ```bash
 ./gradlew :wasmline:jvmTest \
@@ -52,7 +52,7 @@ Linux JVM 测试前先构建 Cranelift JNI library 和 fixture：
 
 ```bash
 ./scripts/wasmline jni build --engine cranelift
-cd wasmline-multiplatform
+cd .
 rustup target add wasm32-wasip2
 ./gradlew :wasmline:nativeAotJvmTest \
   -Pwasmline.native.fixtures.targets=x86_64-linux,pulley64 \
@@ -67,7 +67,7 @@ ID、路径、大小和 SHA-256。JVM 测试只选择与已链接 engine 匹配�
 
 ```bash
 ./scripts/wasmline wasmtime download --target ios-simulator-arm64 --engine pulley
-cd wasmline-multiplatform
+cd .
 rustup target add wasm32-wasip2
 ./gradlew :wasmline:iosSimulatorArm64Test \
   :wasmline-loader:iosSimulatorArm64Test \
