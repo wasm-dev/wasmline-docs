@@ -1,8 +1,8 @@
 # Wasmline Technical Mind Map
 
 This document describes the runtime APIs, package format, build tools, and
-release workflow implemented in this repository. File and symbol names below
-identify the implementation.
+release workflow implemented in the `wasmline` repository (`wasm-dev/wasmline`).
+File and symbol names below identify the implementation.
 
 The [English map](../fumadocs/public/images/wasmline_mind_en.png) and
 [Chinese map](../fumadocs/public/images/wasmline_mind_zh.png) use the bilingual

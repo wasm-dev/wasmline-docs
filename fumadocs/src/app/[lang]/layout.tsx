@@ -28,7 +28,7 @@ export default async function Layout({
     <RootProvider
       search={{
         SearchDialog: WasmlineSearchDialog,
-        options: { api: '/wasmline/api/search' },
+        options: { api: '/wasmline-docs/api/search' },
       }}
       theme={{ defaultTheme: 'system', enableSystem: true }}
       i18n={provider(lang)}

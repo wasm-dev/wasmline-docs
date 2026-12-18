@@ -5,8 +5,9 @@ description: Maintain the Wasmline Fumadocs site in `fumadocs/`, including MDX p
 
 # Wasmline Fumadocs Skill
 
-Use this skill for the documentation app owned by `fumadocs/`. Apply the repository
-Wasmline skill at the same time for shared workflow and validation rules.
+Use this skill for the documentation app owned by `fumadocs/`. Apply the Wasmline
+repository skill from `wasm-dev/wasmline` at the same time for shared workflow and
+validation rules that affect documented runtime behavior.
 
 ## Execution Policy
 
@@ -37,7 +38,7 @@ Read only the reference needed for the task.
    English. Keep Chinese site copy in `*.zh.mdx` or `*.zh.json` files.
 2. Treat English MDX files as the default pages. Keep a matching `.zh.mdx`
    page and update both locale metadata files when adding or moving a page.
-3. Preserve `output: 'export'` and `basePath: '/wasmline'` unless the user asks
+3. Preserve `output: 'export'` and `basePath: '/wasmline-docs'` unless the user asks
    to change deployment behavior.
 4. Never edit `fumadocs/.source/`, `fumadocs/.next/`, `fumadocs/out/`,
    `fumadocs/node_modules/`, `fumadocs/next-env.d.ts`, or `*.tsbuildinfo` by hand.
@@ -57,7 +58,7 @@ Read only the reference needed for the task.
 2. Inspect the current files and installed package APIs before editing. Do not
    rely on old scaffold comments.
 3. Make the smallest complete change. Keep locale pairs, navigation order,
-   static routes, and the `/wasmline` prefix consistent.
+   static routes, and the `/wasmline-docs` prefix consistent.
 4. Provide the relevant language checks for manual execution; do not run them
    automatically:
 

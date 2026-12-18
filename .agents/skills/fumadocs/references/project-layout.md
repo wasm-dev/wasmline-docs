@@ -38,11 +38,11 @@ already available.
 ## Static export and URLs
 
 `fumadocs/next.config.mjs` exports static files and sets the base path to
-`/wasmline`.
+`/wasmline-docs`.
 
 - Use app-local paths such as `/${lang}/docs` with Next.js `Link`; Next.js adds
   the base path.
-- Include `/wasmline` in `window.location` values and plain root-page anchors.
+- Include `/wasmline-docs` in `window.location` values and plain root-page anchors.
 - Do not expect middleware or a server-only handler to run after deployment.
 - Keep the root client redirect as the static-export locale fallback.
 - Keep search in static mode in the provider and keep its route buildable
@@ -68,5 +68,5 @@ pnpm --dir fumadocs run types:check
 pnpm --dir fumadocs run build
 ```
 
-For a static build, check `/wasmline/en`, `/wasmline/zh`, one docs page in each
-locale, `/wasmline/api/search`, and `/wasmline/llms-full.txt`.
+For a static build, check `/wasmline-docs/en`, `/wasmline-docs/zh`, one docs page in each
+locale, `/wasmline-docs/api/search`, and `/wasmline-docs/llms-full.txt`.

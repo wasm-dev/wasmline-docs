@@ -34,7 +34,7 @@ function initOrama(locale?: string) {
 }
 
 export default function WasmlineSearchDialog({
-  api = '/wasmline/api/search',
+  api = '/wasmline-docs/api/search',
   ...props
 }: WasmlineSearchDialogProps) {
   const { locale } = useI18n();

@@ -14,8 +14,8 @@ export default function RootPage() {
     const preferred = languages.some((lang) =>
       lang?.toLowerCase().startsWith('zh'),
     )
-      ? '/wasmline/zh'
-      : '/wasmline/en';
+      ? '/wasmline-docs/zh'
+      : '/wasmline-docs/en';
     window.location.replace(preferred);
   }, []);
 
@@ -45,7 +45,7 @@ export default function RootPage() {
           </div>
         </div>
         <noscript>
-          <a className="text-sm underline" href="/wasmline/en">
+          <a className="text-sm underline" href="/wasmline-docs/en">
             Open Wasmline documentation
           </a>
         </noscript>

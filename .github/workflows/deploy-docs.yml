@@ -25,10 +25,17 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
+      - name: Checkout Wasmline source for Dokka
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: wasm-dev/wasmline
+          path: wasmline-repo
+          persist-credentials: false
+
       - name: Read toolchain versions
         id: versions
         run: |
-          jbr_version="$(jq -er '.versions.jbr_version' versions.json)"
+          jbr_version="$(jq -er '.versions.jbr_version' wasmline-repo/versions.json)"
           echo "jbr_version=${jbr_version}.x" >> "$GITHUB_OUTPUT"
 
       - name: Cache JBR
@@ -64,7 +71,7 @@ jobs:
           run_install: false
 
       - name: Generate Dokka API reference
-        working-directory: ./
+        working-directory: ./wasmline-repo
         run: ./gradlew :dokkaGenerate --no-daemon
 
       - name: Install documentation dependencies
@@ -79,7 +86,7 @@ jobs:
         working-directory: ./fumadocs
         run: |
           mkdir -p out/api-docs
-          cp -a ../build/dokka/html/. out/api-docs/
+          cp -a ../wasmline-repo/build/dokka/html/. out/api-docs/
           test -f out/api-docs/index.html
           test -f out/api-docs/scripts/pages.json
 

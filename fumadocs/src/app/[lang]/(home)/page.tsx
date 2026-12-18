@@ -17,7 +17,7 @@ export function generateStaticParams() {
   return i18n.languages.map((lang) => ({ lang }));
 }
 
-const GITHUB_URL = 'https://github.com/crowforkotlin/wasmline';
+const GITHUB_URL = 'https://github.com/wasm-dev/wasmline';
 
 type HomeContent = {
   badge: string;

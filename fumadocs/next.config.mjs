@@ -9,7 +9,7 @@ const config = {
   images: {
     unoptimized: true,
   },
-  basePath: '/wasmline',
+  basePath: '/wasmline-docs',
 };
 
 export default withMDX(config);

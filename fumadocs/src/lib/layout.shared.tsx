@@ -18,7 +18,7 @@ export function baseOptions(lang: string): BaseLayoutProps {
       url: `/${lang}`,
     },
     i18n: true,
-    githubUrl: 'https://github.com/crowforkotlin/wasmline',
+    githubUrl: 'https://github.com/wasm-dev/wasmline',
     links: [
       {
         text: lang === 'zh' ? chineseSiteContent.docsLink : 'Docs',
@@ -30,7 +30,7 @@ export function baseOptions(lang: string): BaseLayoutProps {
           lang === 'zh'
             ? chineseSiteContent.apiReferenceLink
             : 'API Reference',
-        url: '/wasmline/api-docs/',
+        url: '/wasmline-docs/api-docs/',
         active: 'none',
         external: true,
       },
