@@ -25,6 +25,8 @@ function loadCatalog(): AotCompatibilityCatalog {
   const candidates = [
     resolve(process.cwd(), 'aot-compatibility.json'),
     resolve(process.cwd(), '..', 'aot-compatibility.json'),
+    resolve(process.cwd(), '..', 'wasmline-repo', 'aot-compatibility.json'),
+    resolve(process.cwd(), '..', '..', 'wasmline', 'aot-compatibility.json'),
   ];
   const catalogPath = candidates.find((candidate) => existsSync(candidate));
   if (!catalogPath) {

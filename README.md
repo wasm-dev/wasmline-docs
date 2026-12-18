@@ -26,7 +26,9 @@ pnpm --dir fumadocs install
 pnpm --dir fumadocs dev
 ```
 
-Open <http://localhost:3000/wasmline-docs>. See
+Open <http://localhost:3000/wasmline-docs>. The AOT compatibility table reads
+`aot-compatibility.json` from the Wasmline checkout at `../wasmline-repo` (used
+by CI), `../aot-compatibility.json`, or the sibling `wasmline` checkout. See
 [`fumadocs/README.md`](fumadocs/README.md) for page structure, localization,
 Fumadocs updates, and static export notes.
 
