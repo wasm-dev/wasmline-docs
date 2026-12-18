@@ -12,6 +12,7 @@ This repository was migrated from the documentation directories of the
 | Path | What it contains |
 | --- | --- |
 | `fumadocs/` | Next.js and Fumadocs documentation site with English and Chinese pages |
+| `icon.png` | Standalone 512×512 Wasmline icon extracted from the documentation site |
 | `docs/` | Technical notes, IR test guidance, and the technical mind map source |
 | `scripts/internal/python/render-mind-map.py` | Regenerates the mind map PNGs in `fumadocs/public/images/` |
 | `.agents/skills/fumadocs/` | Agent guidance for maintaining the documentation site |
